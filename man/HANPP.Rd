@@ -15,12 +15,12 @@ HANPP(gdx, level = "regglo")
 magpie object
 }
 \description{
-calculates the Human Appropriation of Net Primary Production (HANNP)
+calculates the Human Appropriation of Net Primary Production (HANPP)
              based on outputs from MAgPIE gdx file and LPJmL data
 }
 \examples{
   \dontrun{
-    x <- HANNP(gdx)
+    x <- HANPP(gdx)
   }
 
 }

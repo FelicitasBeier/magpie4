@@ -21,6 +21,9 @@ reports Area equipped for Irrigation
 \tabular{lll}{
    Name \tab Unit \tab Meta \cr
    Resources|Land Cover|Cropland|Area equipped for irrigation \tab million ha \tab Cropland area equipped with irrigation infrastructure \cr
+   Resources|Land Cover|Cropland|Area equipped for irrigation|Expansion \tab million ha/yr \tab Annual newly equipped area (module 25) \cr
+   Resources|Land Cover|Cropland|Area equipped for irrigation|Maintenance \tab million ha/yr \tab Annual depreciated area that is maintained (module 25) \cr
+   Resources|Land Cover|Cropland|Potentially irrigated area \tab million ha \tab Area that can be irrigated given land and water availability from mrwater (module 25) \cr
 }
 }
 

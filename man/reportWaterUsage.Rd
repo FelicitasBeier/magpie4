@@ -52,6 +52,26 @@ and non-agricultural sector
 }
 }
 
+\section{Total water variables}{
+\tabular{lll}{
+   Name \tab Unit \tab Meta \cr
+   Resources|Water|Withdrawal \tab km3/yr \tab Total water withdrawal (agriculture and non-agriculture) \cr
+   Resources|Water|Consumption \tab km3/yr \tab Total water consumption (agriculture and non-agriculture) \cr
+}
+}
+
+\section{Additional variables for runs with module 25 (pot_irrig_may26)}{
+\tabular{lll}{
+   Name \tab Unit \tab Meta \cr
+   Resources|Water|Withdrawal|Agriculture|Non-renewable groundwater \tab km3/yr \tab Agricultural withdrawal from non-renewable groundwater (withdrawal beyond renewable availability per cluster) \cr
+   Resources|Water|Unmet demand|Non-agriculture \tab km3/yr \tab Non-agricultural withdrawal demand served neither from renewable sources nor from non-renewable groundwater \cr
+}
+
+
+Runs with module 25 report non-agricultural water use without sector split
+and no crop water consumption (not available in the gdx).
+}
+
 \examples{
 \dontrun{
 x <- reportWaterUsage(gdx)

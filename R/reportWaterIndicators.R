@@ -29,6 +29,12 @@
 
 reportWaterIndicators <- function(gdx, level = "regglo") {
 
+  # Module 25: water indicators require 0.5 degree water use and river routing (not yet available)
+  if (isModule25(gdx)) {
+    message("reportWaterIndicators: not available for runs with module 25. NULL is returned.")
+    return(NULL)
+  }
+
   x     <- NULL
 
   indicatorname <- "Water|Environmental flow violation volume"

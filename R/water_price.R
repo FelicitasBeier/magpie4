@@ -22,7 +22,8 @@
 water_price <- function(gdx, file = NULL, level = "reg", weight = "value", index = FALSE, index_baseyear = 2005, digits = 4) {
 
   #cellular level water price
-  p_water_cell <- readGDX(gdx, "oq43_water", "oq_water", format = "first_found")[, , "marginal"]
+  p_water_cell <- readGDX(gdx, "oq43_water", "oq_water", "oq25_water_availability",
+                          format = "first_found")[, , "marginal"]
   if (is.null(p_water_cell)) {
     warning("Water shadow prices cannot be calculated as needed data could not be found in GDX file! NULL is returned!")
     return(NULL)

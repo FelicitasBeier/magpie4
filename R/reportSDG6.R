@@ -129,16 +129,14 @@ reportSDG6 <- function(gdx, level = "regglo") {
 
   x <- mbind(
     x,
-    # Def.: water usage in agriculture in the growing period
+    # Def.: agricultural water withdrawal (annual)
     sdgIndicator("SDG|SDG06|Agricultural water use", "km3/yr",
-                 water_usage(
-                   gdx,
-                   level = level,
-                   users = "agriculture",
-                   seasonality = "grper",
-                   sum = TRUE,
-                   digits = 3
-                 ))
+                 waterUsage(gdx,
+                            level = level,
+                            users = "agriculture",
+                            seasonality = "total",
+                            sum = TRUE,
+                            digits = 3))
   )
 
   indicatorname <- "SDG|SDG06|Water-related ecosystems"

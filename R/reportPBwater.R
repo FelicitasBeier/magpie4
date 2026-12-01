@@ -28,14 +28,18 @@ reportPBwater <- function(gdx, level = "regglo") {
   x <- NULL
   waterUse <- reportWaterUsage(gdx, detail = FALSE)
 
+  consumptionNames <- c("Resources|Water|Consumption|Agriculture (km3/yr)",
+                        "Resources|Water|Consumption|Non-agriculture (km3/yr)")
+  if (!all(consumptionNames %in% getNames(waterUse))) {
+    message("reportPBwater: water consumption is not available in this gdx. NULL is returned.")
+    return(NULL)
+  }
+
   ### Blue Water Boundary ###
   # (1) Total water consumption (Rockstroem et al. 2009: 4000 km3; Gerten et al. 2013: 2800 km3)
   indicatorname <- "Planetary Boundary|Freshwater|Water consumption"
   unit <- "km3/yr"
 
-  # MAgPIE variable: agricultural water withdrawal transformed to water consumption using
-  # assumption from Jaegermeyr et al. (50% of withdrawal is consumptive)
-  # and exogenous non-agricultural water consumption scenario from WATERGAP
   waterWC <- collapseNames(waterUse[, , "Resources|Water|Consumption|Agriculture (km3/yr)"] +
                            waterUse[, , "Resources|Water|Consumption|Non-agriculture (km3/yr)"])
   getItems(waterWC, dim = 3) <- paste0(indicatorname, " (", unit, ")")

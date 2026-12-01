@@ -20,7 +20,10 @@ reports water availability
 \section{Water availability variables}{
 \tabular{lll}{
    Name \tab Unit \tab Meta \cr
-   Resources|Water|Availability|Agriculture \tab km3/yr \tab Water available for agricultural use \cr
+   Resources|Water|Availability|Total|Growing period \tab km3/yr \tab Water available for all sectors including environmental flows in the growing period (modules 41-43) \cr
+   Resources|Water|Availability|Agriculture \tab km3/yr \tab Annual water available for agricultural use (module 25) \cr
+   Resources|Water|Availability|Agriculture|+|Renewable \tab km3/yr \tab Annual renewable water available for agricultural use (module 25) \cr
+   Resources|Water|Availability|Agriculture|+|Non-renewable groundwater \tab km3/yr \tab Annual non-renewable groundwater available for agricultural use (module 25) \cr
 }
 }
 

@@ -27,8 +27,8 @@ embodiedWater <- function(gdx, file = NULL, level = "reg", type = "all",
                           waterType = "consumption", bilateral = FALSE, secdToFeed = TRUE,
                           reassignLivestock = TRUE) {
   waterUse <- mbind(
-    water_usage(gdx, level = level, users = "kcr", sum = FALSE, digits = 10, abstractiontype = waterType),
-    water_usage(gdx, level = level, users = "kli", sum = FALSE, digits = 10, abstractiontype = waterType)
+    waterUsage(gdx, level = level, users = "kcr", sum = FALSE, digits = 10, abstractiontype = waterType),
+    waterUsage(gdx, level = level, users = "kli", sum = FALSE, digits = 10, abstractiontype = waterType)
   )
   return(embodiedResourceKastner(gdx,
     resource = waterUse, file = file, level = level,

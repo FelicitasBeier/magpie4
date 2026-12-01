@@ -18,7 +18,7 @@ malmquist <- function(gdx, file = NULL) {
   production <- setNames(production(gdx, level = level, product_aggr = TRUE), "production")
   costs <- setNames(costs(gdx, level = level, type = "annuity", sum = FALSE)[, , "Input Factors"], "factorcosts")
   cropland <- setNames(land(gdx, level = level, types = "crop"), "cropland")
-  water <- setNames(water_usage(gdx, level = level)[, , "agriculture", drop = TRUE], "water")
+  water <- setNames(waterUsage(gdx, level = level)[, , "agriculture", drop = TRUE], "water")
   x <- mbind(production, costs, cropland, water)
   d <- as.data.frame(x, rev = 2)
   if (level == "reg") {
