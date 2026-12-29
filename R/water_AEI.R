@@ -16,7 +16,7 @@
 #'
 
 water_AEI <- function(gdx, file = NULL, level = "reg") {
-  x <- readGDX(gdx, "ov41_AEI", "ov_AEI", "ovm_AEI", select = list(type = "level"), format = "first_found")
+  x <- readGDX(gdx, "ov41_AEI", "ov25_AEI", "ov_AEI", "ovm_AEI", select = list(type = "level"), format = "first_found")
   if (is.null(x)) {
     warning("Area equipped for irrigation cannot be calculated as area data could not be found in GDX file! NULL is returned!")
     return(NULL)
