@@ -56,6 +56,10 @@
 #' Emissions\|CO2\|Land\|Land-use Change\|Regrowth\|+\|Secondary Forest | Mt CO2/yr | CO2 removals from secondary forest regrowth
 #' Emissions\|CO2\|Land\|Land-use Change\|Regrowth\|+\|Cropland Tree Cover | Mt CO2/yr | CO2 removals from trees on cropland
 #' Emissions\|CO2\|Land\|Land-use Change\|Regrowth\|+\|Other Land | Mt CO2/yr | Net CO2 flux from regrowth on other land (can be positive, e.g. when young secondary forest moves to secondary forest)
+#' Emissions\|CO2\|Land\|Land-use Change\|Regrowth\|Secondary Forest\|+\|Abandoned Land | Mt CO2/yr | CO2 removals in secondary forest on land abandoned since 1995, which moved over from young secondary forest at 20 tC/ha (see \code{\link{secdforestNaturalOrigin}}); includes the carbon moved in at that step
+#' Emissions\|CO2\|Land\|Land-use Change\|Regrowth\|Secondary Forest\|+\|Other | Mt CO2/yr | CO2 removals in all other secondary forest (stock of 1995, regrowth after wood harvest, after shifting cultivation and after restoration)
+#' Emissions\|CO2\|Land\|Land-use Change\|Regrowth\|Other Land\|+\|Young Secondary Forest | Mt CO2/yr | CO2 removals in young secondary forest on abandoned land, below the 20 tC/ha forest threshold and still counted as other land; net of the carbon moved out to secondary forest
+#' Emissions\|CO2\|Land\|Land-use Change\|Regrowth\|Other Land\|+\|Other Natural Land | Mt CO2/yr | CO2 removals in other natural land, i.e. regrowth toward non-forest vegetation
 #' Emissions\|CO2\|Land\|Land-use Change\|+\|Peatland | Mt CO2/yr | Net CO2 flux from managed peatlands
 #' Emissions\|CO2\|Land\|Land-use Change\|Peatland\|+\|Positive | Mt CO2/yr | CO2 emissions from drained peatlands
 #' Emissions\|CO2\|Land\|Land-use Change\|Peatland\|+\|Negative | Mt CO2/yr | CO2 removals from rewetted peatlands
@@ -64,7 +68,27 @@
 #' Emissions\|CO2\|Land\|Land-use Change\|Soil\|++\|Emissions | Mt CO2/yr | CO2 emissions from soil carbon loss
 #' Emissions\|CO2\|Land\|Land-use Change\|Soil\|++\|Withdrawals | Mt CO2/yr | CO2 removals from soil carbon accumulation
 #' Emissions\|CO2\|Land\|Land-use Change\|Soil\|+\|Land Conversion | Mt CO2/yr | Net soil CO2 flux from land-use conversion
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|CO2-price AR | Mt CO2/yr | Soil CO2 removals on CO2-price re/afforestation land (soil pool tracked per subtype)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|CO2-price AR\|+\|Natural Forest | Mt CO2/yr | Soil CO2 removals on CO2-price re/afforestation land with natural vegetation
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|CO2-price AR\|+\|Plantation | Mt CO2/yr | Soil CO2 removals on CO2-price re/afforestation land with plantations
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|NPI_NDC AR | Mt CO2/yr | Soil CO2 removals on NPI/NDC re/afforestation land (soil pool tracked per subtype)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Timber Plantations | Mt CO2/yr | Soil CO2 removals on timber plantations (soil pool tracked per subtype)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Other Planted Forest | Mt CO2/yr | Soil CO2 removals on other planted forest, if the gdx has this pool (soil pool tracked per subtype)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Primary Forest | Mt CO2/yr | Soil CO2 removals on primary forest
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Secondary Forest | Mt CO2/yr | Soil CO2 removals on secondary forest
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|Secondary Forest\|+\|Abandoned Land | Mt CO2/yr | Soil CO2 removals on secondary forest grown on abandoned land (secondary forest soil flux split by area)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|Secondary Forest\|+\|Other | Mt CO2/yr | Soil CO2 removals on the rest of secondary forest
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Other Land | Mt CO2/yr | Soil CO2 removals on other land
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|Other Land\|+\|Young Secondary Forest | Mt CO2/yr | Soil CO2 removals on young secondary forest (soil pool tracked per subtype)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|Other Land\|+\|Other Natural Land | Mt CO2/yr | Soil CO2 removals on other natural land (soil pool tracked per subtype)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Cropland | Mt CO2/yr | Soil CO2 removals on cropland from land-use conversion (tree cover effect: Cropland management)
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Pasture | Mt CO2/yr | Soil CO2 removals on pasture
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Land Conversion\|Withdrawals\|+\|Urban | Mt CO2/yr | Soil CO2 removals on urban land
 #' Emissions\|CO2\|Land\|Land-use Change\|Soil\|+\|Cropland management | Mt CO2/yr | Net soil CO2 flux from cropland management changes
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Cropland management\|++\|Treecover | Mt CO2/yr | Net soil CO2 flux from changes in cropland tree cover
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Cropland management\|Treecover\|+\|Emissions | Mt CO2/yr | Soil CO2 emissions from less cropland tree cover
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Cropland management\|Treecover\|+\|Withdrawals | Mt CO2/yr | Soil CO2 removals from more cropland tree cover
+#' Emissions\|CO2\|Land\|Land-use Change\|Soil\|Cropland management\|++\|Other than treecover | Mt CO2/yr | Net soil CO2 flux from cropland management changes other than tree cover
 #' Emissions\|CO2\|Land\|Land-use Change\|Soil\|+\|Soil Carbon Management | Mt CO2/yr | Net soil CO2 flux from explicit soil carbon management
 #' Emissions\|CO2\|Land\|Land-use Change\|+\|Wood Harvest | Mt CO2/yr | CO2 emissions from wood harvest
 #' Emissions\|CO2\|Land\|Land-use Change\|Wood Harvest\|+\|Timber Plantations | Mt CO2/yr | CO2 emissions from harvest in timber plantations
@@ -73,6 +97,8 @@
 #' Emissions\|CO2\|Land\|Land-use Change\|Wood Harvest\|+\|Other Land | Mt CO2/yr | CO2 emissions from harvest on other land
 #' Emissions\|CO2\|Land\|Land-use Change\|+\|Timber | Mt CO2/yr | Net CO2 flux from harvested wood products (storage minus release)
 #' Emissions\|CO2\|Land\|Land-use Change\|Timber\|+\|Storage in HWP | Mt CO2/yr | CO2 stored in harvested wood products (negative values)
+#' Emissions\|CO2\|Land\|Land-use Change\|Timber\|Storage in HWP\|+\|Sawlogs and Veneer Logs | Mt CO2/yr | CO2 stored in products from sawlogs and veneer logs (half-life 30 years); Pulpwood (2 years) and Other Industrial Roundwood (20 years) analogous, all three without building wood
+#' Emissions\|CO2\|Land\|Land-use Change\|Timber\|Storage in HWP\|+\|Buildings | Mt CO2/yr | CO2 stored in construction wood (half-life 60 years), taken out of the industrial roundwood classes; children of Release from HWP analogous
 #' Emissions\|CO2\|Land\|Land-use Change\|Timber\|+\|Release from HWP | Mt CO2/yr | CO2 released from decay of harvested wood products
 #' Emissions\|CO2\|Land\|Land-use Change\|+\|Legacy clearing | Mt CO2/yr | REPORTING REFRAME: net correction spreading the instantaneous aboveground clearing pulse (deforestation + other-land conversion) over a slash/deadwood decay tail, mirroring the HWP convolution. Added on top of the raw Deforestation/Other-land-conversion lines, which stay at 100 percent instantaneous. Always reported; exactly zero when legacyEmis=FALSE.
 #' Emissions\|CO2\|Land\|Land-use Change\|Legacy clearing\|+\|Storage | Mt CO2/yr | Clearing carbon deferred into the slash/deadwood pool this year (strictly <= 0, a withdrawal from the instantaneous flux). Always reported; zero when legacyEmis=FALSE.
@@ -233,6 +259,11 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
     degradation      <- collapseNames(dimSums(co2[, , "lu_degrad"],           dim = "c_pools"))
     other_conversion <- collapseNames(dimSums(co2[, , "lu_other_conversion"], dim = "c_pools"))
     regrowth         <- collapseNames(dimSums(co2[, , "lu_regrowth"],         dim = "c_pools"))
+    # secondary forest grown on abandoned land (subset of the secdforest regrowth)
+    regrowthAbandoned <- NULL
+    if ("lu_regrowth_abandoned" %in% getItems(co2, dim = "type")) {
+      regrowthAbandoned <- dimSums(co2[, , "lu_regrowth_abandoned"][, , "secdforest"], dim = 3)
+    }
     harvest          <- collapseNames(dimSums(co2[, , "lu_harvest"],          dim = "c_pools"))
     som              <- collapseNames(dimSums(co2[, , "lu_som"],              dim = "c_pools"))
     residual         <- collapseNames(dimSums(co2[, , "residual"],            dim = "c_pools"))
@@ -273,14 +304,27 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
     residual_pos <- residual
     residual_pos[residual_pos <= 0] <- 0
 
-    regrowth_aff <- NULL
     s32_aff_plantation <- readGDX(gdx, "s32_aff_plantation")
-    if (s32_aff_plantation == 0) {
-      regrowth_aff <- mbind(regrowth_aff, setNames(new.magpie(getRegions(regrowth), getYears(regrowth), NULL, fill = 0, sets = getSets(regrowth)), "aff_plant"))
-      regrowth_aff <- mbind(regrowth_aff, setNames(regrowth[, , "forestry_aff"], "aff_natveg"))
-    } else if (s32_aff_plantation == 1) {
-      regrowth_aff <- mbind(regrowth_aff, setNames(regrowth[, , "forestry_aff"], "aff_plant"))
-      regrowth_aff <- mbind(regrowth_aff, setNames(new.magpie(getRegions(regrowth), getYears(regrowth), NULL, fill = 0, sets = getSets(regrowth)), "aff_natveg"))
+    .splitAff <- function(x) {
+      aff <- x[, , "forestry_aff"]
+      noAff <- aff
+      noAff[, , ] <- 0
+      if (s32_aff_plantation == 0) {
+        return(mbind(setNames(noAff, "aff_plant"), setNames(aff, "aff_natveg")))
+      }
+      return(mbind(setNames(aff, "aff_plant"), setNames(noAff, "aff_natveg")))
+    }
+    regrowth_aff <- .splitAff(regrowth)
+    somLuAffNeg  <- .splitAff(somLu_neg)
+
+    # soil withdrawals on secondary forest grown on abandoned land, capped by those of all secondary forest
+    somLuSecdforestNeg <- dimSums(somLu_neg[, , "secdforest"], dim = 3)
+    somLuAbandonedNeg  <- somLuSecdforestNeg * 0
+    if ("lu_som_luc_abandoned" %in% getItems(co2, dim = "type")) {
+      somLuAbandonedNeg <- dimSums(co2[, , "lu_som_luc_abandoned"][, , "secdforest"], dim = 3)
+      somLuAbandonedNeg[somLuAbandonedNeg > 0] <- 0
+      capped <- !is.na(somLuAbandonedNeg) & somLuAbandonedNeg < somLuSecdforestNeg
+      somLuAbandonedNeg[capped] <- somLuSecdforestNeg[capped]
     }
 
     # Above Ground / Below Ground Carbon
@@ -302,6 +346,9 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
       emisWoodInflow  <- collapseNames(emisWoodProducts[, , "wood_inflow"]) # inflow is negative emissions
       emisWoodOutflow <- collapseNames(emisWoodProducts[, , "wood_outflow"])
       emisWoodNet     <- collapseNames(emisWoodInflow + emisWoodOutflow)
+      # Industrial roundwood by class (sawlogs, pulpwood, other), parts of emisWoodInflow and emisWoodOutflow
+      emisIrInflow  <- emisWoodProducts[, , c("sawlogs_inflow", "pulpwood_inflow", "otherIndRoundwood_inflow")]
+      emisIrOutflow <- emisWoodProducts[, , c("sawlogs_outflow", "pulpwood_outflow", "otherIndRoundwood_outflow")]
 
       # Building materials
       emisBuildingInflow  <- collapseNames(emisWoodProducts[, , "building_inflow"]) # inflow is negative emissions
@@ -318,6 +365,10 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
       dummy[, , ] <- 0
       emisWoodNet         <- dummy
       emisWoodInflow      <- dummy
+      emisIrInflow        <- setNames(mbind(dummy, dummy, dummy),
+                                      c("sawlogs_inflow", "pulpwood_inflow", "otherIndRoundwood_inflow"))
+      emisIrOutflow       <- setNames(mbind(dummy, dummy, dummy),
+                                      c("sawlogs_outflow", "pulpwood_outflow", "otherIndRoundwood_outflow"))
       emisWoodOutflow     <- dummy
       emisBuildingNet     <- dummy
       emisBuildingInflow  <- dummy
@@ -381,6 +432,7 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
       degradation         = degradation,
       regrowth            = regrowth,
       regrowth_aff        = regrowth_aff,
+      regrowthAbandoned   = regrowthAbandoned,
       harvest             = harvest,
       som                 = som,
       som_pos             = som_pos,
@@ -388,6 +440,8 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
       somLu               = somLu,
       somLu_pos           = somLu_pos,
       somLu_neg           = somLu_neg,
+      somLuAff_neg        = somLuAffNeg,
+      somLuAbandoned_neg  = somLuAbandonedNeg,
       somMa               = somMa,
       somMa_pos           = somMa_pos,
       somMa_neg           = somMa_neg,
@@ -405,6 +459,8 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
       residual_neg        = residual_neg,
       emisWoodNet         = emisWoodNet,
       emisWoodInflow      = emisWoodInflow,
+      emisIrInflow        = emisIrInflow,
+      emisIrOutflow       = emisIrOutflow,
       emisWoodOutflow     = emisWoodOutflow,
       emisBuildingNet     = emisBuildingNet,
       emisBuildingInflow  = emisBuildingInflow,
@@ -626,11 +682,19 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
     setNames(dimSums(somLu, dim = 3),             "Emissions|CO2|Land|Land-use Change|Soil|+|Land Conversion (Mt CO2/yr)"),
     setNames(dimSums(somLu_pos, dim = 3),         "Emissions|CO2|Land|Land-use Change|Soil|Land Conversion|+|Emissions (Mt CO2/yr)"),
     setNames(dimSums(somLu_neg, dim = 3),         "Emissions|CO2|Land|Land-use Change|Soil|Land Conversion|+|Withdrawals (Mt CO2/yr)"),
+    setNames(somLu_neg[, , "forestry_aff"],       "Emissions|CO2|Land|Land-use Change|Soil|Land Conversion|Withdrawals|+|CO2-price AR (Mt CO2/yr)"),
+    setNames(somLuAff_neg[, , "aff_natveg"],      "Emissions|CO2|Land|Land-use Change|Soil|Land Conversion|Withdrawals|CO2-price AR|+|Natural Forest (Mt CO2/yr)"),
+    setNames(somLuAff_neg[, , "aff_plant"],       "Emissions|CO2|Land|Land-use Change|Soil|Land Conversion|Withdrawals|CO2-price AR|+|Plantation (Mt CO2/yr)"),
+    setNames(somLu_neg[, , "forestry_ndc"],       "Emissions|CO2|Land|Land-use Change|Soil|Land Conversion|Withdrawals|+|NPI_NDC AR (Mt CO2/yr)"),
 
     # SOM-MA
     setNames(dimSums(somMa, dim = 3),             "Emissions|CO2|Land|Land-use Change|Soil|+|Cropland management (Mt CO2/yr)"),
     setNames(dimSums(somMa_pos, dim = 3),         "Emissions|CO2|Land|Land-use Change|Soil|Cropland management|+|Emissions (Mt CO2/yr)"),
     setNames(dimSums(somMa_neg, dim = 3),         "Emissions|CO2|Land|Land-use Change|Soil|Cropland management|+|Withdrawals (Mt CO2/yr)"),
+    setNames(dimSums(somMaTc, dim = 3),           "Emissions|CO2|Land|Land-use Change|Soil|Cropland management|++|Treecover (Mt CO2/yr)"),
+    setNames(dimSums(somMaTc_pos, dim = 3),       "Emissions|CO2|Land|Land-use Change|Soil|Cropland management|Treecover|+|Emissions (Mt CO2/yr)"),
+    setNames(dimSums(somMaTc_neg, dim = 3),       "Emissions|CO2|Land|Land-use Change|Soil|Cropland management|Treecover|+|Withdrawals (Mt CO2/yr)"),
+    setNames(dimSums(somMaOt, dim = 3),           "Emissions|CO2|Land|Land-use Change|Soil|Cropland management|++|Other than treecover (Mt CO2/yr)"),
 
     # SOM-SCM
     setNames(dimSums(somScm, dim = 3),            "Emissions|CO2|Land|Land-use Change|Soil|+|Soil Carbon Management (Mt CO2/yr)"),
@@ -664,10 +728,14 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
         # Carbon released from and stored in HWP
         setNames(emisWoodNet + emisBuildingNet,           "Emissions|CO2|Land|Land-use Change|+|Timber (Mt CO2/yr)"),
         setNames(emisWoodInflow + emisBuildingInflow,     "Emissions|CO2|Land|Land-use Change|Timber|+|Storage in HWP (Mt CO2/yr)"),
-        setNames(emisWoodInflow,                          "Emissions|CO2|Land|Land-use Change|Timber|Storage in HWP|+|Industrial Roundwood (Mt CO2/yr)"),
+        setNames(emisIrInflow[, , "sawlogs_inflow"],      "Emissions|CO2|Land|Land-use Change|Timber|Storage in HWP|+|Sawlogs and Veneer Logs (Mt CO2/yr)"),
+        setNames(emisIrInflow[, , "pulpwood_inflow"],     "Emissions|CO2|Land|Land-use Change|Timber|Storage in HWP|+|Pulpwood (Mt CO2/yr)"),
+        setNames(emisIrInflow[, , "otherIndRoundwood_inflow"], "Emissions|CO2|Land|Land-use Change|Timber|Storage in HWP|+|Other Industrial Roundwood (Mt CO2/yr)"),
         setNames(emisBuildingInflow,                      "Emissions|CO2|Land|Land-use Change|Timber|Storage in HWP|+|Buildings (Mt CO2/yr)"),
         setNames(emisWoodOutflow + emisBuildingOutflow,   "Emissions|CO2|Land|Land-use Change|Timber|+|Release from HWP (Mt CO2/yr)"),
-        setNames(emisWoodOutflow,                         "Emissions|CO2|Land|Land-use Change|Timber|Release from HWP|+|Industrial Roundwood (Mt CO2/yr)"),
+        setNames(emisIrOutflow[, , "sawlogs_outflow"],    "Emissions|CO2|Land|Land-use Change|Timber|Release from HWP|+|Sawlogs and Veneer Logs (Mt CO2/yr)"),
+        setNames(emisIrOutflow[, , "pulpwood_outflow"],   "Emissions|CO2|Land|Land-use Change|Timber|Release from HWP|+|Pulpwood (Mt CO2/yr)"),
+        setNames(emisIrOutflow[, , "otherIndRoundwood_outflow"], "Emissions|CO2|Land|Land-use Change|Timber|Release from HWP|+|Other Industrial Roundwood (Mt CO2/yr)"),
         setNames(emisBuildingOutflow,                     "Emissions|CO2|Land|Land-use Change|Timber|Release from HWP|+|Buildings (Mt CO2/yr)")
     ))
 
@@ -688,6 +756,49 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
   if (legacyEmis) {
     emissionsReport <- with(yearlyCO2, mbind(emissionsReport,
       setNames(eLanduseChange - legacyNet, "Emissions|CO2|Land|Land-use Change|Excl Legacy clearing (Mt CO2/yr)")))
+  }
+
+  # Children of the Secondary Forest and Other Land regrowth by origin and land type; the carbon moved at
+  # maturation from young secondary forest leaves Other Land and enters Secondary Forest|+|Abandoned Land.
+  prefix <- "Emissions|CO2|Land|Land-use Change|Regrowth|"
+  if (!is.null(yearlyCO2$regrowthAbandoned)) {
+    regrowthSecdforest <- dimSums(yearlyCO2$regrowth[, , "secdforest"], dim = 3)
+    emissionsReport <- mbind(emissionsReport,
+      setNames(yearlyCO2$regrowthAbandoned, paste0(prefix, "Secondary Forest|+|Abandoned Land (Mt CO2/yr)")),
+      setNames(regrowthSecdforest - yearlyCO2$regrowthAbandoned,
+               paste0(prefix, "Secondary Forest|+|Other (Mt CO2/yr)")))
+  }
+  if (all(c("other_othernat", "other_youngsecdf") %in% getItems(yearlyCO2$regrowth, dim = "land"))) {
+    emissionsReport <- mbind(emissionsReport,
+      setNames(dimSums(yearlyCO2$regrowth[, , "other_youngsecdf"], dim = 3),
+               paste0(prefix, "Other Land|+|Young Secondary Forest (Mt CO2/yr)")),
+      setNames(dimSums(yearlyCO2$regrowth[, , "other_othernat"], dim = 3),
+               paste0(prefix, "Other Land|+|Other Natural Land (Mt CO2/yr)")))
+  }
+  # Soil withdrawals on land conversion by land type, as for regrowth (the AR children are above)
+  prefix   <- "Emissions|CO2|Land|Land-use Change|Soil|Land Conversion|Withdrawals|"
+  somLuNeg <- yearlyCO2$somLu_neg
+  soilLand <- c(forestry_plant = "Timber Plantations", forestry_other_planted = "Other Planted Forest",
+                primforest = "Primary Forest", secdforest = "Secondary Forest", other = "Other Land",
+                other_othernat = "Other Land", other_youngsecdf = "Other Land", crop = "Cropland",
+                crop_area = "Cropland", crop_fallow = "Cropland", crop_treecover = "Cropland",
+                past = "Pasture", urban = "Urban")
+  soilLand <- soilLand[intersect(names(soilLand), getItems(somLuNeg, dim = "land"))]
+  for (landType in unique(soilLand)) {
+    emissionsReport <- mbind(emissionsReport,
+      setNames(dimSums(somLuNeg[, , names(soilLand)[soilLand == landType]], dim = 3),
+               paste0(prefix, "+|", landType, " (Mt CO2/yr)")))
+  }
+  if ("lu_som_luc_abandoned" %in% getItems(co2_raw, dim = "type")) {
+    emissionsReport <- mbind(emissionsReport,
+      setNames(yearlyCO2$somLuAbandoned_neg, paste0(prefix, "Secondary Forest|+|Abandoned Land (Mt CO2/yr)")),
+      setNames(dimSums(somLuNeg[, , "secdforest"], dim = 3) - yearlyCO2$somLuAbandoned_neg,
+               paste0(prefix, "Secondary Forest|+|Other (Mt CO2/yr)")))
+  }
+  if (all(c("other_othernat", "other_youngsecdf") %in% getItems(somLuNeg, dim = "land"))) {
+    emissionsReport <- mbind(emissionsReport,
+      setNames(somLuNeg[, , "other_youngsecdf"], paste0(prefix, "Other Land|+|Young Secondary Forest (Mt CO2/yr)")),
+      setNames(somLuNeg[, , "other_othernat"], paste0(prefix, "Other Land|+|Other Natural Land (Mt CO2/yr)")))
   }
 
   # Other planted forest is an optional forestry pool: when the gdx separates it from timber
@@ -923,10 +1034,14 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
       # Carbon released from and stored in HWP
       setNames(emisWoodNet + emisBuildingNet,           "Emissions|CO2|Land|Cumulative|Land-use Change|+|Timber (Gt CO2)"),
       setNames(emisWoodInflow + emisBuildingInflow,     "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|+|Storage in HWP (Gt CO2)"),
-      setNames(emisWoodInflow,                          "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Storage in HWP|+|Industrial Roundwood (Gt CO2)"),
+      setNames(emisIrInflow[, , "sawlogs_inflow"],      "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Storage in HWP|+|Sawlogs and Veneer Logs (Gt CO2)"),
+      setNames(emisIrInflow[, , "pulpwood_inflow"],     "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Storage in HWP|+|Pulpwood (Gt CO2)"),
+      setNames(emisIrInflow[, , "otherIndRoundwood_inflow"], "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Storage in HWP|+|Other Industrial Roundwood (Gt CO2)"),
       setNames(emisBuildingInflow,                      "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Storage in HWP|+|Buildings (Gt CO2)"),
       setNames(emisWoodOutflow + emisBuildingOutflow,   "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|+|Release from HWP (Gt CO2)"),
-      setNames(emisWoodOutflow,                         "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Release from HWP|+|Industrial Roundwood (Gt CO2)"),
+      setNames(emisIrOutflow[, , "sawlogs_outflow"],    "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Release from HWP|+|Sawlogs and Veneer Logs (Gt CO2)"),
+      setNames(emisIrOutflow[, , "pulpwood_outflow"],   "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Release from HWP|+|Pulpwood (Gt CO2)"),
+      setNames(emisIrOutflow[, , "otherIndRoundwood_outflow"], "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Release from HWP|+|Other Industrial Roundwood (Gt CO2)"),
       setNames(emisBuildingOutflow,                     "Emissions|CO2|Land|Cumulative|Land-use Change|Timber|Release from HWP|+|Buildings (Gt CO2)")
     ))
 
