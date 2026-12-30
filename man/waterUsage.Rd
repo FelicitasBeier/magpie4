@@ -30,7 +30,9 @@ without sector split: demand minus unmet demand)}
 
 \item{sum}{TRUE: sum over the selected users}
 
-\item{seasonality}{only used for runs with modules 41-43 (see \code{\link{water_usage}})}
+\item{seasonality}{"total" (entire year) or "grper" (growing period; only for runs with modules 41-43,
+see \code{\link{water_usage}}). Runs with module 25: only annual values; other
+settings return annual values with a warning}
 
 \item{abstractiontype}{"withdrawal" or "consumption"}
 

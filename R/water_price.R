@@ -58,6 +58,8 @@ water_price <- function(gdx, file = NULL, level = "reg", weight = "value", index
       water <- time_interpolate(water, index_baseyear, integrate_interpolated_years = TRUE)
     }
     water <- water / setYears(water[, index_baseyear, ], NULL) * 100
+    # no index where the price of the base year is 0
+    water[!is.finite(water)] <- NA
   }
   water <- as.magpie(round(water, digits))
   out(water, file)

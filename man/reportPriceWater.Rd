@@ -20,7 +20,8 @@ reports water prices
 \section{Water price variables}{
 \tabular{lll}{
    Name \tab Unit \tab Meta \cr
-   Prices|Water|Agriculture \tab Index 2005=100 \tab Agricultural water price index \cr
+   Prices|Water|Agriculture \tab Index 2005=100 \tab Agricultural water price index (NA where the 2005 price is 0) \cr
+   Prices|Water|Agriculture|Shadow price \tab USD17MER/m3 \tab Shadow price of the agricultural water constraint \cr
 }
 }
 

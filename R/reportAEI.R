@@ -20,6 +20,7 @@
 #' Resources\|Land Cover\|Cropland\|Area equipped for irrigation\|Expansion | million ha/yr | Annual newly equipped area
 #' Resources\|Land Cover\|Cropland\|Area equipped for irrigation\|Maintenance | million ha/yr | Annual depreciated area that is maintained
 #' Resources\|Land Cover\|Cropland\|Potentially irrigated area | million ha | Area that can be irrigated given land and water availability from mrwater
+#' @md
 reportAEI <- function(gdx, level = "regglo") {
 
   # read in area equipped for irrigation from MAgPIE
